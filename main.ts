@@ -35,6 +35,14 @@ const DESCRIPTIONS: Record<string, string> = {
     "Gross domestic product valued at current market prices, capturing the overall size of the UK economy in cash terms.",
 };
 
+const dataCoverage = (id: string): string => {
+  const points = data[id];
+  if (!points || points.length === 0) return "";
+  const from = points[0][0];
+  const to = points[points.length - 1][0];
+  return ` Data is drawn from the ONS ${sources.find((s) => s.id === id)?.source ?? "source dataset"}, covering ${from} to ${to}.`;
+};
+
 function sparkline(points: Point[]): string {
   const pts = points.slice(-30);
   const w = 120, h = 36, pad = 2;
@@ -135,12 +143,12 @@ function seriesPage(s: Source): string {
 <span class="latest-value">${esc(fmt(latest[1], s.unit))}</span>
 <span class="latest-period">${esc(latest[0])}</span>
 </div>
-<p class="desc">${esc(DESCRIPTIONS[s.id] ?? "")}</p>
+<p class="desc">${esc(DESCRIPTIONS[s.id] ?? "")}${esc(dataCoverage(s.id))}</p>
 ${bigChart(points, s.unit, s.title)}
 ${dataTable(points)}
 </article>
 </main>
-<footer class="site-footer"><div class="wrap"><p>Source: ${esc(s.source)} — <a href="${esc(s.url)}" rel="noopener">series data</a>. Contains public sector information licensed under the Open Government Licence v3.0.</p><p><a href="index.html">UK in Numbers</a></p></div></footer>`,
+<footer class="site-footer"><div class="wrap"><p>Source: ${esc(s.source)} — <a href="${esc(s.url)}" rel="noopener">series data</a>. Contains public sector information licensed under the Open Government Licence v3.0.</p><p><a href="index.html">UK in Numbers</a> · <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener">Open Government Licence v3.0</a></p></div></footer>`,
   );
 }
 
@@ -168,7 +176,7 @@ ${sparkline(points)}
 <section class="hero wrap"><h1>UK in Numbers</h1><p>Statistics from the Office for National Statistics (ONS)</p></section>
 <section class="wrap"><h2 class="visually-hidden">Indicators</h2><div class="grid">${cards}</div></section>
 </main>
-<footer class="site-footer"><div class="wrap"><p>Source: Office for National Statistics (ONS). Contains public sector information licensed under the Open Government Licence v3.0.</p><ul class="footer-links">${footerLinks}</ul></div></footer>`,
+<footer class="site-footer"><div class="wrap"><p>Source: Office for National Statistics (ONS). Contains public sector information licensed under the Open Government Licence v3.0. <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener">Open Government Licence v3.0</a></p><ul class="footer-links">${footerLinks}</ul></div></footer>`,
   );
 }
 
