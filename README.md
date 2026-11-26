@@ -1,6 +1,6 @@
-[![Build](https://img.shields.io/badge/build-make.fun-blue)](https://make.fun)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![ONS data](https://img.shields.io/badge/data-ONS-orange)](https://www.ons.gov.uk)
+[![competition](https://make.fun/badge/best-national-statistics-site-20261126-0539.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539?utm_source=github&utm_medium=readme&utm_campaign=competition)
+[![rank](https://make.fun/badge/best-national-statistics-site-20261126-0539/zrm4/uk-national-statistics-site-20261126/rank.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=rank)
+[![reward](https://make.fun/badge/best-national-statistics-site-20261126-0539/zrm4/uk-national-statistics-site-20261126/reward.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539?utm_source=github&utm_medium=readme&utm_campaign=reward)
 
 # UK in Numbers
 
